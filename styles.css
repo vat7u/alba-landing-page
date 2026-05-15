@@ -1,0 +1,329 @@
+/* CSS Variables based on Brand Guidelines */
+:root {
+    --bg-deep: #050505;
+    --text-light: #F8F5EC;
+    --accent-gold: #C5A059;
+    --accent-gold-dim: rgba(197, 160, 89, 0.4);
+    
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Lora', serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-deep);
+    color: var(--text-light);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    line-height: 1.6;
+    /* Native scrolling restored! */
+}
+
+/* Background Texture */
+.bg-texture {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: 
+        radial-gradient(circle at 50% 0%, rgba(30,30,30,0.8) 0%, transparent 70%),
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Typography */
+h1, h2, h3, .brand-title, .header-logo {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.ar-text {
+    font-family: 'Arial', sans-serif;
+    direction: rtl;
+}
+
+.ar-text-small {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* Header */
+.site-header {
+    position: fixed;
+    top: 0; width: 100%;
+    z-index: 100;
+    padding: 1.5rem 0;
+    background: linear-gradient(to bottom, rgba(5,5,5,1) 0%, rgba(5,5,5,0) 100%);
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.header-logo {
+    font-size: 1.5rem;
+    color: var(--accent-gold);
+    letter-spacing: 0.2em;
+}
+
+.header-link {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    color: var(--accent-gold);
+    opacity: 0.8;
+}
+
+.fine-border {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent-gold-dim), transparent);
+    width: 100%;
+    margin-top: 1.5rem;
+}
+
+.section {
+    position: relative;
+    padding: 6rem 2rem;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Image Integration Styles */
+.hero-image-section {
+    padding-top: 100px; /* Space for header */
+    min-height: 100vh;
+}
+
+.hero-image-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    height: 80vh;
+    margin: 0 auto;
+    border-radius: 4px;
+    overflow: hidden;
+    /* Soft border for framing */
+    border: 1px solid var(--accent-gold-dim);
+}
+
+.hero-image-wrapper img {
+    width: 100%;
+    height: 110%; /* Extra height for parallax */
+    object-fit: cover;
+    object-position: center;
+    will-change: transform;
+}
+
+.hero-overlay-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 100%;
+    pointer-events: none;
+}
+
+.brand-title {
+    font-size: 5rem;
+    color: var(--accent-gold);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.9);
+}
+
+.brand-tagline {
+    font-style: italic;
+    color: var(--accent-gold);
+    letter-spacing: 0.05em;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.9);
+}
+
+/* Heritage Section */
+.heritage-section {
+    padding-top: 0;
+}
+
+.triptych-wrapper {
+    max-width: 1200px;
+    margin: 0 auto 6rem auto;
+    width: 100%;
+    border: 1px solid var(--accent-gold-dim);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.full-width-img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.grid-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+}
+
+.grid-col {
+    padding: 2rem;
+}
+
+.border-left {
+    border-left: 1px solid var(--accent-gold-dim);
+}
+
+.section-title {
+    font-size: 2rem;
+    color: var(--accent-gold);
+    margin-bottom: 1.5rem;
+}
+
+.body-text {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    opacity: 0.9;
+    margin-bottom: 1.5rem;
+}
+
+/* Lifestyle & Ingredients Section */
+.product-lifestyle-section {
+    align-items: center;
+}
+
+.lifestyle-layout {
+    display: flex;
+    max-width: 1200px;
+    width: 100%;
+    margin: 4rem auto;
+    gap: 4rem;
+    align-items: center;
+}
+
+.lifestyle-image-wrapper {
+    flex: 1;
+    border-radius: 4px;
+    overflow: hidden;
+    height: 600px;
+    border: 1px solid var(--accent-gold-dim);
+}
+
+.lifestyle-img {
+    width: 100%;
+    height: 110%; /* Extra height for parallax */
+    object-fit: cover;
+    object-position: center;
+    will-change: transform;
+}
+
+.ingredients-wrapper {
+    flex: 1;
+    padding: 2rem;
+}
+
+.ingredients-list {
+    margin: 3rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.ingredient-item {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1.2rem;
+}
+
+.ingredient-item .en { color: var(--accent-gold); font-style: italic; }
+.ingredient-item .ar { direction: rtl; margin-left: auto; }
+.ingredient-item .dot { color: var(--accent-gold-dim); }
+
+.volume-text {
+    text-align: left;
+    font-family: var(--font-heading);
+    color: var(--accent-gold);
+    letter-spacing: 0.1em;
+    margin-top: 4rem;
+    line-height: 2;
+}
+
+/* Footer */
+.site-footer {
+    padding: 4rem 2rem;
+    text-align: center;
+    background-color: #000;
+    border-top: 1px solid var(--accent-gold-dim);
+}
+
+.footer-logo {
+    font-size: 2rem;
+    color: var(--accent-gold);
+    margin-bottom: 1rem;
+}
+
+.footer-note {
+    font-size: 0.85rem;
+    opacity: 0.6;
+    margin-bottom: 1rem;
+}
+
+.footer-contact {
+    color: var(--accent-gold);
+    letter-spacing: 0.1em;
+}
+
+/* Animations */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1s cubic-bezier(0.25, 1, 0.5, 1), transform 1s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.delay-1 { transition-delay: 0.2s; }
+.delay-2 { transition-delay: 0.4s; }
+
+/* Responsive */
+@media (max-width: 900px) {
+    .grid-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    .border-left {
+        border-left: none;
+        border-top: 1px solid var(--accent-gold-dim);
+        padding-top: 2rem;
+    }
+    .lifestyle-layout {
+        flex-direction: column;
+    }
+    .lifestyle-image-wrapper {
+        width: 100%;
+        height: 400px;
+    }
+    .brand-title {
+        font-size: 3.5rem;
+    }
+    .header-link { display: none; }
+    .header-inner { justify-content: center; }
+}
